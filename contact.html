@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dohi Portfolio - CONNECT</title>
+    
+    <!-- Google Fonts: Noto Serif JP（明朝体風）を読み込み -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@200..900&display=swap" rel="stylesheet">
+    
+    <!-- 共通スタイルシートを読み込み -->
+    <link rel="stylesheet" href="style.css"> 
+    
+    <style>
+        /* DohiさんのテーマカラーをCSS変数として定義（style.cssに設定されている想定） */
+        :root {
+            --color-primary-purple: #2A0050; /* 濃い紫 */
+            --color-accent-gold: #FFC72C;   /* アクセントのゴールド */
+            --color-bg-light: #e8e0f0;      /* 背景色 */
+            --color-bg-white: #ffffff;
+            --color-text-dark: #333333;
+            --color-text-gray: #777777;
+        }
+
+        /* ページ全体にNoto Serif JP（明朝体）を適用 */
+        body {
+            font-family: 'Noto Serif JP', serif;
+            background-color: var(--color-bg-light); /* 背景をわずかにグレーに */
+        }
+        
+        .main-content-wrapper {
+            max-width: 850 px; /* 幅を狭くし、中央に集中させる */
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        /* -------------------------------------
+        1. ページヘッダー
+        ------------------------------------- */
+        .page-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .page-header h1 {
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--color-primary-purple);
+            line-height: 1.1;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--color-text-gray);
+            border-bottom: 3px solid var(--color-accent-gold);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+        
+        /* -------------------------------------
+        2. 連絡先カード（情報表示用）
+        ------------------------------------- */
+        .contact-card {
+            background-color: var(--color-bg-white);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            text-align: center; /* 中央に寄せる */
+            margin-bottom: 40px; /* ガイドラインセクションとの間に余白を追加 */
+        }
+        
+        .contact-card h3 {
+            font-size: 28px;
+            color: var(--color-primary-purple);
+            margin-bottom: 30px;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+
+        .contact-card h3::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background-color: var(--color-accent-gold);
+            margin: 10px auto 0;
+            border-radius: 5px;
+        }
+
+        .info-item {
+            margin-bottom: 30px;
+            padding: 15px;
+            border-bottom: 1px dashed #eee;
+        }
+        .info-item:last-child {
+             border-bottom: none;
+             margin-bottom: 0; 
+        }
+
+
+        .info-item h4 {
+            font-size: 18px;
+            color: var(--color-text-dark);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .info-item a, .info-item p { 
+            font-size: 16px;
+            color: var(--color-primary-purple);
+            text-decoration: none;
+            transition: color 0.3s;
+            word-break: break-all;
+            font-weight: 500;
+        }
+
+        .info-item a:hover {
+            color: var(--color-accent-gold);
+        }
+        
+        /* -------------------------------------
+        3. ご依頼ガイドラインセクション
+        ------------------------------------- */
+        .client-guide {
+            background-color: var(--color-bg-white);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+        }
+
+        .client-guide h3 {
+            font-size: 28px;
+            color: var(--color-primary-purple);
+            margin-bottom: 30px;
+            font-weight: 700;
+            position: relative;
+            border-left: 6px solid var(--color-accent-gold); /* 左にラインを追加 */
+            padding-left: 15px;
+        }
+
+        .guide-section {
+            margin-bottom: 30px;
+            padding-top: 15px;
+            border-top: 1px dashed #eee;
+        }
+
+        .guide-section:first-of-type {
+            border-top: none;
+            padding-top: 0;
+        }
+
+        .guide-section h4 {
+            font-size: 20px;
+            color: var(--color-primary-purple);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        /* リストの装飾を標準に戻す */
+        .guide-section ul {
+            list-style: disc; /* 標準の黒丸に戻す */
+            padding-left: 20px; /* 標準的なインデント */
+        }
+
+        .guide-section li {
+            position: relative;
+            padding-left: 0; /* カスタムアイコン用のパディングを削除 */
+            margin-bottom: 8px; /* 余白を調整 */
+            line-height: 1.6;
+        }
+        
+        .guide-section li::before {
+            /* 菱形記号のカスタム装飾を削除しました */
+            content: none;
+        }
+
+        
+        .guide-description {
+            line-height: 1.7;
+            margin-bottom: 15px;
+            color: var(--color-text-dark);
+            font-size: 15px;
+        }
+
+        /* -------------------------------------
+        4. レスポンシブ対応
+        ------------------------------------- */
+        @media (max-width: 480px) {
+             .main-content-wrapper {
+                padding: 20px 10px;
+            }
+            .page-header h1 {
+                font-size: 36px;
+            }
+            .contact-card, .client-guide {
+                padding: 20px;
+            }
+            .contact-card h3, .client-guide h3 {
+                font-size: 24px;
+            }
+            .info-item h4, .guide-section h4 {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+
+   <header class="header">
+    <div class="logo">
+        <a href="index.html">Dohi Portfolio</a>
+    </div>
+    
+    <nav class="nav">
+        <ul>
+            <li><a href="about.html">ABOUT</a></li>
+            <li><a href="works.html">WORKS</a></li>
+            <li><a href="contact.html">CONNECT</a></li>
+        </ul>
+    </nav>
+</header>
+
+
+    <!-- メインコンテンツ -->
+    <main class="main-content-wrapper">
+
+        <!-- ページタイトル -->
+        <section class="page-header">
+            <h1>CONNECT</h1>
+            <p>プロジェクトの依頼やご質問など、お気軽にご連絡ください。</p>
+        </section>
+
+        <!-- 連絡先情報カード -->
+        <div class="contact-card">
+            
+            <h3>Contact Information</h3>
+            
+            <div class="info-item">
+                <h4>メールアドレス</h4>
+                <!-- info@dohi-portfolio.com をリンクとして設定 -->
+                <a href="mailto:dohi.webc@gmail.com">dohi.webc@gmail.com</a>
+            </div>
+            
+            <div class="info-item">
+                <h4>所在地</h4>
+                <p>愛媛県 松山市 (オンライン対応可能)</p>
+            </div>
+        </div>
+        
+        <section class="client-guide">
+    <h3>ご依頼に関するガイドライン</h3>
+    
+    <div class="guide-description">
+        <p>
+            Webサイト制作やデザインのご依頼は、以下のガイドラインをご参照の上、メールにてご連絡ください。
+            ヒアリングを通じて、最適なプランをご提案させていただきます。
+        </p>
+    </div>
+
+    
+    
+    <div class="guide-section" style="border-bottom: none; margin-bottom: 0;">
+        <div class="price-section">
+            <h4>1. 納期・費用について</h4>
+            <p class="lead">
+                ご依頼内容に合わせてプランをお選びいただけます。まずはご予算感と合わせてお気軽にご相談ください。
+            </p>
+            <br>
+            <div class="plans-grid">
+                <article class="plan-card plan-starter">
+                    <h4 class="plan-title">🌱 Starter Plan</h4>
+                    <div class="plan-price"><strong>¥80,000〜</strong></div> <p class="plan-sub">必要最低限の情報をコンパクトにまとめるシンプル構成</p>
+                    <ul class="plan-items">
+                        <li>トップページ</li>
+                        <li>サービス / メニュー</li>
+                        <li>店舗情報 or プロフィール</li>
+                    </ul>
+                </article>
+                <br>
+                <article class="plan-card plan-standard">
+                    <h4 class="plan-title">🌿 Standard Plan</h4>
+                    <div class="plan-price"><strong>¥100,000〜</strong></div> <p class="plan-sub">多くの事業にフィットするバランスの良い基本プラン</p>
+                    <ul class="plan-items">
+                        <li>トップ</li>
+                        <li>サービス / メニュー</li>
+                        <li>実績 or ギャラリー</li>
+                        <li>会社 / 店舗情報</li>
+                        <li>お問い合わせ</li>
+                    </ul>
+                </article>
+                <br>
+                <article class="plan-card plan-premium">
+                    <h4 class="plan-title">🌳 Premium Plan</h4>
+                    <div class="plan-price"><strong>¥120,000〜</strong></div> <p class="plan-sub">情報量が多い事業向けの本格プラン</p>
+                    <ul class="plan-items">
+                        <li>トップ</li>
+                        <li>サービス</li>
+                        <li>実績</li>
+                        <li>スタッフ紹介</li>
+                        <li>会社 / 店舗情報</li>
+                        <li>お問い合わせ</li>
+                        <li>＋追加ページ</li>
+                    </ul>
+                </article>
+                <p class="plans-note">
+                    ※ 各プランのページ構成は一例です。<br>事業内容に合わせて自由にカスタムできます。
+                </p>
+                <br>
+            </div>
+
+            <div class="options-block">
+                <h4 class="options-title">◆ オプション（追加費用）</h4>
+                <ul class="options-list">
+                    <li>追加ページ　　<strong>＋¥15,000〜</strong></li>
+                    <li>写真点数の追加　<strong>＋¥5,000〜</strong></li>
+                    <li>デザインの複雑化（アニメ等）　<strong>＋¥15,000〜</strong></li>
+                    <li>Firebase 等の実装　<strong>＋¥20,000〜</strong></li>
+                </ul>
+                <p class="note">
+                    ※ 上記は最低価格です。実際の費用は作業量に応じて変動しますので、まずはご予算感をお知らせください。
+                </p>
+            </div>
+            <br>
+            <div class="timeline-block">
+                <h4 class="timeline-title">◆ 納期について</h4>
+                <p>
+                    内容確定後、<strong>4週間〜</strong>が目安です。修正回数や他案件の兼ね合いにより、<strong>6週間以上</strong>かかる場合があります。詳細なスケジュールはヒアリング時にご案内します。
+                </p>
+            </div>
+            <br>
+            <h4 class="options-title">◆制作実績掲載へのご協力について</h4>
+
+            <section class="portfolio-discount-section" aria-label="ポートフォリオ掲載による割引案内">
+                <p class="portfolio-discount" role="note">
+                    ※ 現在、制作実績を増やしている段階のため、
+                    <strong>ポートフォリオ掲載にご協力いただける場合は制作費を10,000〜20,000円お値引きしております。</strong>
+                </p>
+                <p class="portfolio-discount-detail" style="margin-top:6px; font-size:0.95em; color:#555;">
+                    （例）Starter：¥80,000 → ¥70,000 / Standard：¥100,000 → ¥90,000 / Premium：¥120,000 → ¥100,000 
+                </p>
+                <br>
+            </section>
+        </div>
+    </div>
+
+
+    <div class="guide-section">
+        <h4>2. お問い合わせ時にお伝えいただきたい情報</h4>
+        <ul>
+            <li>プロジェクトの概要と目的: 制作したいWebサイトの種類、目的（集客、情報提供など）</li>
+            <li>納品希望時期: いつまでにWebサイトを公開したいか</li>
+            <li>ご予算の目安: プロジェクトに充てられる概算費用</li>
+            <li>
+                必要な機能: 
+                写真ギャラリー、地図埋め込み、SNS連携機能、アコーディオン（FAQ）やタブ切り替えの有無
+            </li>
+            <li>
+                原稿・素材の準備状況:
+                掲載するテキスト、写真、ロゴデータはお客様側でご用意いただけますか？
+            </li>
+        </ul>
+    </div>
+    
+    <div class="guide-section">
+        <h4>3. ご依頼から納品までの流れ (標準的なケース)</h4>
+        <ul>
+            <li>Step 1: お問い合わせ、ヒアリング（オンライン可）</li>
+            <li>Step 2: 要件定義、お見積もり・ご提案</li>
+            <li>Step 3: ご契約、デザイン制作</li>
+            <li>Step 4: コーディング・システム実装</li>
+            <li>Step 5: 最終確認、納品・公開</li>
+        </ul>
+    </div>
+    
+    <div class="guide-section">
+        <h4>4. 対応技術スタック</h4>
+        <div class="guide-description">
+            <p>
+                主に以下の技術を用いたWebサイト制作に対応しています。特に基本的なフロントエンド開発を得意としています。
+            </p>
+            <ul>
+                <li>フロントエンド: HTML5, CSS3, JavaScript (ES6)</li>
+                <li>デザインツール: Canva, Adobe Illustrator (Ai), Adobe Photoshop (ps)</li>
+                <li>その他: Firebase (基礎的な認証・DB連携)
+                    <br><small>※ 簡易的なお知らせ機能や認証が必要な場合に活用します。</small>
+                </li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="guide-section">
+        <h4>5. 公開後の運用・保守について</h4>
+        <div class="guide-description">
+            <p>
+                Webサイトは公開後も維持管理が必要です。以下の費用や対応が必要となる旨をご理解ください。
+            </p>
+            <ul>
+                <li><strong>サーバー・ドメイン費用:</strong> サイト維持のための費用は、お客様のご負担となります。</li>
+                <li><strong>月額保守契約:</strong> セキュリティ、バックアップ、軽微な修正などをご希望の場合、別途月額の保守契約をご提案可能です。</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="guide-section alert-section" style="background-color: #fff3cd; color: #856404; padding: 15px; border: 1px solid #ffeeba; border-radius: 5px; margin-bottom: 20px;">
+        <h4>⚠️ 重要な前提：CMSは使用しません</h4>
+        <p>
+            当方では、<strong>WordPressなどのCMS（コンテンツ管理システム）を用いた制作は行っておりません。</strong>
+        </p>
+        <p style="margin-top: 10px;">
+            そのため、<strong>公開後のコンテンツ更新はお客様自身で簡単に行うことはできません。</strong>更新作業をご依頼いただく場合は、<strong>別途更新費用</strong>をいただいて対応いたします。
+        </p>
+    </div>
+</section>
+
+
+
+
+        </section>
+
+    </main>
+
+    <!-- フッター (index.htmlと共通) -->
+    <footer class="footer">
+        <p>&copy; 2025 Dohi Portfolio. All Rights Reserved.</p>
+    </footer>
+
+
+
+<script>
+
+</script>
+</body>
+</html>

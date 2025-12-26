@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dohi - WORKS & SKILLS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@200..900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css"> 
+    <style>
+        /* DohiさんのテーマカラーをCSS変数として定義（style.cssに設定されている想定） */
+        :root {
+            --color-primary-purple: #2A0050; /* 濃い紫 */
+            --color-accent-gold: #FFC72C;   /* アクセントのゴールド */
+            --color-bg-light: #e8e0f0;      /* 背景色 */
+            --color-bg-white: #ffffff;
+            --color-text-dark: #333333;
+            --color-text-gray: #777777;
+            --color-border-light: #e0e0e0;
+        }
+
+        /* ページ全体にNoto Serif JP（明朝体）を適用 */
+        body {
+            font-family: 'Noto Serif JP', serif;
+            background-color: var(--color-bg-light); 
+        }
+
+        /* works.html 専用のスタイル */
+        .works-content-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .works-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+            justify-content: center; 
+        }
+
+        .work-card {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            background-color: var(--color-bg-white);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative; 
+            border: 1px solid var(--color-border-light);
+        }
+
+        .work-card:hover {
+            transform: translateY(-8px);
+            /* ホバー時のシャドウをテーマカラーに合わせる */
+            box-shadow: 0 10px 30px rgba(75, 0, 130, 0.2); 
+        }
+
+        .work-thumbnail {
+            height: 200px;
+            /* 画像を埋め込むため、背景色やテキストスタイルは不要になりました */
+            /* 常に枠線の下部だけ強調する */
+            border-bottom: 3px solid var(--color-accent-gold); 
+            overflow: hidden; /* 画像がはみ出さないように */
+        }
+        
+        .work-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* コンテナに合わせて画像をトリミング */
+            display: block;
+        }
+
+        .work-info {
+            padding: 25px;
+        }
+
+        .work-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--color-primary-purple);
+            margin-bottom: 10px;
+        }
+
+        .work-description {
+            font-size: 14px;
+            color: var(--color-text-dark);
+            margin-bottom: 20px;
+            line-height: 1.6;
+            height: 60px; /* 3行に固定 */
+            overflow: hidden;
+        }
+
+        /* 黄色の楕円枠のスタイルを index.html に合わせて修正 */
+.meta-tag {
+    display: inline-block;
+    
+    /* ★★★ 背景色をテーマカラーのゴールドに変更 ★★★ */
+    background-color: var(--color-accent-gold); 
+    
+    /* ★★★ テキスト色を濃い紫に変更 ★★★ */
+    color: var(--color-primary-purple); 
+    
+    font-size: 12px;
+    padding: 4px 10px;
+    
+    /* ★★★ 角丸を増やして「楕円」に近い見た目にする ★★★ */
+    border-radius: 20px; 
+    
+    font-weight: 700; /* 太字にして強調 */
+    white-space: nowrap; /* タグ内で改行しないように */
+    margin-top: 5px;
+    
+    /* 影を追加して立体感を出す (任意) */
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2); 
+    transition: background-color 0.3s;
+}
+
+/* 以前修正した、タグを折り返すためのCSSを再確認 */
+.work-meta-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 15px;
+}
+        
+        /* index.htmlから継承された白い枠のスタイル */
+        .profile-section {
+            margin-bottom: 60px;
+            padding: 40px; 
+            background-color: var(--color-bg-white);
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08); 
+        }
+
+        /* スキルセクションのスタイル */
+        .skill-section {
+            max-width: 900px;
+            margin: 60px auto;
+            padding: 40px 30px;
+            background-color: var(--color-bg-white);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border-top: 5px solid var(--color-accent-gold);
+        }
+
+        .skill-section h3 {
+            font-size: 26px;
+            color: var(--color-primary-purple);
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .skill-list {
+            padding: 0;
+            list-style: none;
+        }
+
+        .skill-list li {
+            margin-bottom: 20px;
+        }
+        
+        .skill-bar-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--color-text-dark);
+            margin-bottom: 5px;
+        }
+
+        /* スキル説明文のスタイル */
+        .skill-description-text {
+            font-size: 13px;
+            color: var(--color-text-gray);
+            margin-bottom: 3px;
+            line-height: 1.4;
+            padding-left: 5px; /* ラベルの左端と合わせる */
+        }
+
+        .skill-bar {
+            height: 10px;
+            background-color: var(--color-border-light);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .skill-bar-fill {
+            height: 100%;
+            /* 紫からゴールドへのグラデーションを適用 */
+            background: linear-gradient(to right, var(--color-primary-purple), var(--color-accent-gold)); 
+            transition: width 1s ease-out;
+        }
+
+        .tool-icons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .tool-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 14px;
+            color: var(--color-text-dark);
+        }
+
+        .tool-icon-box {
+            width: 50px;
+            height: 50px;
+            background-color: #e0e0e0;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 5px;
+            font-size: 24px;
+        }
+
+
+        /* レスポンシブ対応 */
+        @media (max-width: 768px) {
+            .works-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        
+    </style>
+</head>
+<body>
+
+
+    <header class="header">
+    <div class="logo">
+        <a href="index.html">Dohi Portfolio</a>
+    </div>
+    
+    <nav class="nav">
+        <ul>
+            <li><a href="about.html">ABOUT</a></li>
+            <li><a href="works.html">WORKS</a></li>
+            <li><a href="contact.html">CONNECT</a></li>
+        </ul>
+    </nav>
+</header>
+
+    <main class="works-content-wrapper">
+        <h2 class="page-title">WORKS - 制作実績と技術証明</h2>
+
+        <section class="profile-section" style="margin-bottom: 60px;">
+            <h2 style="font-size: 35px; color: var(--color-primary-purple); text-align: center;">制作実績</h2>
+            <p class="profile-text" style="text-align: center; margin-bottom: 30px;">
+            これまでに企画・設計・実装を担当したプロジェクトの一覧です。
+            <div class="works-grid">
+
+                <a href="https://sakura2023.static.jp/" target="_blank" rel="noopener noreferrer" class="work-card transition-all duration-500 ease-in-out">
+                    <div class="work-thumbnail">
+                        <img 
+                            src="1686A1F6-735E-496C-A783-A8441EE57804.JPEG" 
+                            alt="ドッジボールクラブ" 
+                            style="width: 100%; height: 100%; object-fit: cover;"
+                            onerror="this.onerror=null; this.src='https://placehold.co/600x400/cccccc/000000?text=Image+Load+Error';"
+                        >
+                    </div>
+                    <div class="work-info">
+                        <h3 class="work-title">ドッジボールクラブ<br>公式ウェブサイト</h3>
+                        <p class="work-description">
+                            チーム情報の発信と、メンバー限定のパスワード保護エリアによる情報共有・運営効率化を目的とした公式サイトです。実運用に耐える実用性を重視しました。
+                        </p>
+                        <div class="work-meta-tags">
+                            <span class="meta-tag">HTML</span>
+                            <span class="meta-tag">CSS</span>
+                            <span class="meta-tag">JavaScript</span>
+                            <span class="meta-tag">パスワード認証</span>
+                            
+                        </div>
+                    </div>
+                </a>
+
+                <a href="https://mentokatsuo.static.jp/" target="_blank" rel="noopener noreferrer" class="work-card transition-all duration-500 ease-in-out">
+                    <div class="work-thumbnail">
+                        <img 
+                            src="IMG_1461 2.jpg" 
+                            alt="麺と向かって鰹" 
+                            style="width: 100%; height: 100%; object-fit: cover;"
+                            onerror="this.onerror=null; this.src='https://placehold.co/600x400/cccccc/000000?text=Image+Load+Error';"
+                        >
+                    </div>
+                    <div class="work-info">
+                        <h3 class="work-title">ラーメン屋<br>公式ウェブサイト</h3>
+                        <p class="work-description">
+                            実店舗の魅力を最大限に伝えるためのデザイン・構築。メニュー情報、店舗情報、SNS連携など、顧客目線での使いやすさを徹底しました。
+                        </p>
+                        <div class="work-meta-tags">
+                            <span class="meta-tag">HTML</span>
+                            <span class="meta-tag">CSS</span>
+                            <span class="meta-tag">JavaScript</span>
+                            <span class="meta-tag">レスポンシブ</span>
+                            <span class="meta-tag">デザイン</span>
+                        </div>
+                    </div>
+                </a>
+                
+            </div>
+        </section>
+        
+        <section class="profile-section skill-section">
+            
+            <h2 style="font-size: 28px; color: var(--color-primary-purple); text-align: center;">技術習熟度 (Skill Set)</h2>
+            <p class="profile-text" style="text-align: center; margin-bottom: 30px;">
+                純粋なコーディング技術から最新のAI活用技術まで、実践で培ったスキルレベルを提示します。
+            </p>
+
+            <div class="skill-gauge-grid">
+                
+                
+                <div class="skill-item-detailed skill-animated" data-level="75">
+                    <h4>
+                        HTML5 & CSS3
+                    </h4>
+                    <p class="skill-description-text">セマンティックなマークアップと、すべてのデバイスに対応する洗練されたレスポンシブデザインを実装できます。</p>
+                    <p class="skill-level-text">習熟度: 75%</p>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item-detailed skill-animated" data-level="60">
+                    <h4>
+                        JavaScript
+                    </h4>
+                    <p class="skill-description-text">動きのあるインタラクティブな機能を追加できます。</p>
+                    <p class="skill-level-text">習熟度: 60%</p>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar"></div>
+                    </div>
+                </div>
+                
+                <div class="skill-item-detailed skill-animated" data-level="45">
+                    <h4>
+                        Firebase
+                    </h4>
+                    <p class="skill-description-text">認証機能や簡単なデータベースの導入を通じて、静的サイトに動的な機能を追加できます。</p>
+                    <p class="skill-level-text">習熟度: 45%</p>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item-detailed skill-animated" data-level="90">
+                    <h4>
+                        AI活用
+                    </h4>
+                    <p class="skill-description-text">デザイン提案、コード生成、未経験技術のキャッチアップを高速化できます。</p>
+                    <p class="skill-level-text">習熟度: 90%</p>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar"></div>
+                    </div>
+                </div>
+                
+
+            </div>
+            
+            <h4 style="text-align: center; margin-top: 40px; margin-bottom: 20px; color: var(--color-primary-purple);">
+                主要使用ツール
+            </h4>
+            <div class="tool-icons">
+                <div class="tool-item">
+                    <div class="tool-icon-box">💻</div>
+                    VS Code
+                </div>
+                <div class="tool-item">
+                    <div class="tool-icon-box">🎨</div>
+                    Canva
+                </div>
+                <div class="tool-item">
+                    <div class="tool-icon-box" style="background-color: #FFC0CB;">P/I</div>
+                    Ps/Ai
+                </div>
+                <div class="tool-item">
+                    <div class="tool-icon-box" style="background-color: #FFCA28;">🔥</div>
+                    Firebase
+                </div>
+                <div class="tool-item">
+                    <div class="tool-icon-box" style="background-color: #A5D6A7;">🤖</div>
+                    Gemini
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+
+    <script>
+document.addEventListener('DOMContentLoaded', function() {
+    // スキルアニメーションのロジック
+    const skillGauges = document.querySelectorAll('.skill-animated');
+    
+    // Intersection Observer の設定
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                // 要素が表示領域に入った
+                const skillItem = entry.target;
+                const level = skillItem.dataset.level; // data-level属性の値を取得 (例: "85")
+                
+                // 全てのスキル要素を配列に変換し、現在の要素が何番目かを探す
+                const index = Array.from(skillGauges).indexOf(skillItem) + 1;
+                
+                // CSSカスタムプロパティ（変数）を動的に設定し、CSSアニメーションをトリガー
+                // 例: --skill-level-1: 85%; を設定
+                document.documentElement.style.setProperty(`--skill-level-${index}`, `${level}%`);
+                
+                // 一度アニメーションしたら監視を停止
+                observer.unobserve(skillItem);
+            }
+        });
+    }, {
+        // 表示領域のどこに入ったら発火させるか (例: 10%見えたら)
+        threshold: 0
+    });
+
+    // 全てのスキルゲージ要素を監視対象に追加
+    skillGauges.forEach(gauge => {
+        observer.observe(gauge);
+    });
+});
+
+
+</script>
+    <footer class="footer">
+        <p>&copy; 2025 Dohi. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

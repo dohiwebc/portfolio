@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dohi - ABOUT</title>
+   <!-- Google Fonts: Noto Serif JP（明朝体風）を読み込み -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Noto Serif JP (明朝体) に変更 -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@200..900&display=swap" rel="stylesheet">
+    
+    <!-- 共通スタイルシートを読み込み -->
+    <link rel="stylesheet" href="style.css"> 
+    <style>
+
+
+/* ページ全体にNoto Serif JP（明朝体）を適用 */
+        body {
+            font-family: 'Noto Serif JP', serif; /* 明朝体に変更 */
+        }
+        
+        /* about.html 専用のスタイル */
+        .about-content-wrapper {
+            max-width: 900px; /* WORKSより少し幅を狭くして人物像に集中させる */
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .profile-section {
+            margin-bottom: 60px;
+            padding: 30px;
+            background-color: var(--color-bg-white);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .profile-section h3 {
+            font-size: 26px;
+            color: var(--color-primary-purple);
+            border-left: 5px solid var(--color-accent-gold);
+            padding-left: 15px;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .profile-text {
+            line-height: 1.8;
+            font-size: 16px;
+            color: var(--color-text-dark);
+            margin-bottom: 20px;
+        }
+        
+        /* 経歴のスタイル */
+        .history-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .history-item {
+            padding: 20px;
+            background-color: #f7f3ff; 
+            border-radius: 8px;
+            border: 1px solid var(--color-border-light);
+        }
+
+        .history-item h4 {
+            font-size: 18px;
+            color: var(--color-primary-purple);
+            margin-bottom: 5px;
+        }
+        
+        .history-item p {
+            font-size: 14px;
+            color: var(--color-text-gray);
+            line-height: 1.5;
+        }
+
+        /* パーソナル情報 */
+        .personal-info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .personal-item {
+            background-color: #f7f3ff;
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 3px solid var(--color-primary-purple);
+        }
+
+        .personal-item h4 {
+            font-size: 20px;
+            color: var(--color-primary-purple);
+            margin-bottom: 10px;
+        }
+        
+        .personal-item ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .personal-item li {
+            font-size: 15px;
+            line-height: 1.8;
+            color: var(--color-text-dark);
+        }
+        
+        /* レスポンシブ対応 */
+        @media (max-width: 768px) {
+            .personal-info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+
+    <header class="header">
+    <div class="logo">
+        <a href="index.html">Dohi Portfolio</a>
+    </div>
+    
+    <nav class="nav">
+        <ul>
+            <li><a href="about.html">ABOUT</a></li>
+            <li><a href="works.html">WORKS</a></li>
+            <li><a href="contact.html">CONNECT</a></li>
+        </ul>
+    </nav>
+</header>
+
+
+    <!-- メインコンテンツ -->
+    <main class="about-content-wrapper">
+        <h2 class="page-title">ABOUT - Dohiについて</h2>
+
+        <!-- 1. 基本概要とデザインの価値観 -->
+        <section class="profile-section">
+            <h3>Webクリエイターとしての基本姿勢</h3>
+            <p class="profile-text">
+                Dohiと申します。現在はN高等学校に在学中の高校生ですが、Webデザインとフロントエンド開発に強い情熱を持ち、独学でスキルを磨いています。
+                私の制作における哲学は、「高級感あるデザイン」と「ユーザーを飽きさせないアニメーション」の両立です。
+                視覚的な美しさと実用性を追求し、訪問者がページに滞在すること自体を楽しめるような体験の創出を目指しています。
+            </p>
+            
+            <h4 style="font-size: 20px; color: var(--color-text-dark); margin-bottom: 10px; border-bottom: 1px dashed var(--color-border-light); padding-bottom: 5px;">
+                得意なデザインとアプローチ
+            </h4>
+            <ul class="profile-text" style="list-style-type: disc; padding-left: 20px;">
+                <li>トーン＆マナー: エレガント、シンプルモダン、信頼感を重視した高級感あるデザイン。</li>
+                <li>インタラクション: CSSトランジションやJavaScriptを用いた、負荷の少ない洗練されたアニメーション。</li>
+                <li>効率化: AIを活用することで、制作プロセス全体の効率化と未経験技術の迅速な習得を実現。</li>
+            </ul>
+        </section>
+
+        <!-- 2. 経歴と今後の展望 -->
+        <section class="profile-section">
+            <h3>学習の軌跡と今後のロードマップ</h3>
+            
+            <h4 style="font-size: 20px; color: var(--color-text-dark); margin-bottom: 15px;">経歴のハイライト</h4>
+            <div class="history-grid">
+                <div class="history-item">
+                    <h4>2027年4月（予定）</h4>
+                    <p>松山デザイナー専門学校 Webクリエイター学科に入学予定。専門知識の定着と応用技術の習得を目指します。</p>
+                </div>
+                <div class="history-item">
+                    <h4>2025年1月</h4>
+                    <p>Webデザインの独学を開始。コーディング（HTML/CSS）とデザインの基礎を習得し、実践的な制作に取り組んでいます。</p>
+                </div>
+                <div class="history-item">
+                    <h4>現在</h4>
+                    <p>N高等学校に在学中。学業と並行して、実運用サイトの制作を通じてスキルの実用性を高めています。</p>
+                </div>
+            </div>
+            
+            <h4 style="font-size: 20px; color: var(--color-text-dark); margin-top: 40px; margin-bottom: 15px;">今後の学習目標</h4>
+            <ul class="profile-text" style="list-style-type: disc; padding-left: 20px;">
+                <li>デザインスキル強化: AIとPhotoshop/Illustratorを用いた、より高度なビジュアルデザインの習得。</li>
+                <li>高度なコーディング: HTML/CSS/JavaScriptにおけるアニメーションやパフォーマンス改善など、深い技術の習得。</li>
+            </ul>
+        </section>
+        
+
+    </main>
+
+    <!-- フッター -->
+    <footer class="footer">
+        <p>&copy; 2025 Dohi. All Rights Reserved.</p>
+    </footer>
+
+
+<script>
+
+</script>
+</body>
+</html>
